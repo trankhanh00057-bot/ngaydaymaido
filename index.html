@@ -519,11 +519,14 @@ html
             box-shadow: 0 4px 16px rgba(226, 168, 59, 0.35);
         }
         .heart-btn-custom svg {
-            width: 15px;
-            height: 15px;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
             fill: none;
             stroke: #E2A83B;
             stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
             transition: all 0.22s ease;
         }
         .heart-btn-custom.liked {
@@ -858,7 +861,6 @@ html
             position: relative;
         }
 
-        /* Hàng tiêu đề: Tên nhân vật + Nút tim bên trái, Nút ✕ bên phải */
         .mv-reader-top-row {
             display: flex;
             justify-content: space-between;
@@ -1759,8 +1761,9 @@ html
             }
         };
 
-        /* ================= 3. HỆ THỐNG THẢ TIM THÔNG MINH ================= */
-        const HEART_SVG = `<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        /* ================= 3. HỆ THỐNG THẢ TIM HOÀN TOÀN ĐỐI XỨNG & ĐẦY ĐỦ ================= */
+        // Mã SVG trái tim chuẩn đối xứng hoàn chỉnh, không bao giờ bị cắt xén
+        const HEART_SVG = `<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
 
         function renderNutTimHTML(type, id, extraClass = "") {
             const key = `liked_${type}_${id}`;
@@ -1916,7 +1919,7 @@ html
             document.getElementById("randomModal").style.display = "none";
         }
 
-        /* ================= 7. GỬI FEEDBACK DISCORD XINH IU ================= */
+        /* ================= 7. GỬI FEEDBACK DISCORD CÁCH ĐỀU, THÔNG THOÁNG ================= */
         function submitOneWayFeedback(event) {
             event.preventDefault();
             const charName = document.getElementById('fbCharName').value.trim();
@@ -1937,12 +1940,24 @@ html
                         avatar_url: "https://i.postimg.cc/fLHPLBZy/9b6ccf92-07e5-4dec-b368-aa877e72eca3.jpg",
                         embeds: [{
                             title: "🌸 Nhận được feedback xinh iu từ web!",
-                            description: "Có một bạn độc giả vừa để lại vài dòng nhắn gửi ấm áp nè:",
+                            description: "Có một bạn độc giả vừa để lại vài dòng nhắn gửi ấm áp nè:\n\u200B",
                             color: 16752795,
                             fields: [
-                                { name: "🐾 Nhân vật", value: `**${charName}**`, inline: true },
-                                { name: "🕒 Thời gian", value: `*${timeStr}*`, inline: true },
-                                { name: "💌 Lời nhắn gửi", value: `> ${content}` }
+                                { 
+                                    name: "✨ Nhân vật", 
+                                    value: `> **${charName}**\n\u200B`, 
+                                    inline: false 
+                                },
+                                { 
+                                    name: "🕒 Thời gian", 
+                                    value: `> *${timeStr}*\n\u200B`, 
+                                    inline: false 
+                                },
+                                { 
+                                    name: "💌 Lời nhắn gửi", 
+                                    value: `>>> ${content}\n\u200B`, 
+                                    inline: false 
+                                }
                             ],
                             footer: {
                                 text: "Ngày Đây Mai Đó • Cảm ơn tình cảm của bạn ♡"
