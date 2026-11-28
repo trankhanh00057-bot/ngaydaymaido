@@ -1762,6 +1762,7 @@ html
         };
 
         /* ================= 3. HỆ THỐNG THẢ TIM HOÀN TOÀN ĐỐI XỨNG & ĐẦY ĐỦ ================= */
+        // Mã SVG trái tim chuẩn đối xứng hoàn chỉnh, không bao giờ bị cắt xén
         const HEART_SVG = `<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
 
         function renderNutTimHTML(type, id, extraClass = "") {
@@ -1918,19 +1919,7 @@ html
             document.getElementById("randomModal").style.display = "none";
         }
 
-        /* ================= BỘ ĐỔI FONT KIỂU NGHỆ THUẬT (BOLD SERIF) ================= */
-        function toFancyFont(str) {
-            const chars = {
-                'A': '𝐀', 'B': '𝐁', 'C': '𝐂', 'D': '𝐃', 'E': '𝐄', 'F': '𝐅', 'G': '𝐆', 'H': '𝐇', 'I': '𝐈', 'J': '𝐉', 'K': '𝐊', 'L': '𝐋', 'M': '𝐌',
-                'N': '𝐍', 'O': '𝐎', 'P': '𝐏', 'Q': '𝐐', 'R': '𝐑', 'S': '𝐒', 'T': '𝐓', 'U': '𝐔', 'V': '𝐕', 'W': '𝐖', 'X': '𝐗', 'Y': '𝐘', 'Z': '𝐙',
-                'a': '𝐚', 'b': '𝐛', 'c': '𝐜', 'd': '𝐝', 'e': '𝐞', 'f': '𝐟', 'g': '𝐠', 'h': '𝐡', 'i': '𝐢', 'j': '𝐣', 'k': '𝐤', 'l': '𝐥', 'm': '𝐦',
-                'n': '𝐧', 'o': '𝐨', 'p': '𝐩', 'q': '𝐪', 'r': '𝐫', 's': '𝐬', 't': '𝐭', 'u': '𝐮', 'v': '𝐯', 'w': '𝐰', 'x': '𝐱', 'y': '𝐲', 'z': '𝐳',
-                '0': '𝟎', '1': '𝟏', '2': '𝟐', '3': '𝟑', '4': '𝟒', '5': '𝟓', '6': '𝟔', '7': '𝟕', '8': '𝟖', '9': '𝟗'
-            };
-            return str.split('').map(c => chars[c] || c).join('');
-        }
-
-        /* ================= 7. GỬI FEEDBACK DISCORD CÁCH RỜI, NỔI BẬT ================= */
+        /* ================= 7. GỬI FEEDBACK DISCORD CÁCH ĐỀU, THÔNG THOÁNG ================= */
         function submitOneWayFeedback(event) {
             event.preventDefault();
             const charName = document.getElementById('fbCharName').value.trim();
@@ -1938,24 +1927,11 @@ html
             if (!charName || !content) return;
 
             const timeStr = new Date().toLocaleString('vi-VN');
-            const stylizedName = toFancyFont(charName);
-
             document.getElementById('fbCharName').value = '';
             document.getElementById('fbContent').value = '';
             alert('Đã gửi Feedback thành công tới sốp! Cảm ơn bạn nhiều nha!');
 
             if (DISCORD_WEBHOOK_URL && DISCORD_WEBHOOK_URL.startsWith('https://discord.com/api/webhooks/')) {
-                // Tạo bố cục riêng biệt với dòng phân cách lớn, phông chữ kiểu cho tên
-                const formattedDesc = 
-                    `### ✨ NHÂN VẬT\n` +
-                    `# 👑 ${stylizedName}\n\n` +
-                    `──────────────────────────\n\n` +
-                    `### 🕒 THỜI GIAN\n` +
-                    `> 🗓️ **${timeStr}**\n\n` +
-                    `──────────────────────────\n\n` +
-                    `### 💌 LỜI NHẮN GỬI\n` +
-                    `>>> ${content}`;
-
                 fetch(DISCORD_WEBHOOK_URL.trim(), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -1963,9 +1939,26 @@ html
                         username: "Hòm Thư Xinh Iu 💌",
                         avatar_url: "https://i.postimg.cc/fLHPLBZy/9b6ccf92-07e5-4dec-b368-aa877e72eca3.jpg",
                         embeds: [{
-                            title: "🌸 Feedback Mới Từ Hòm Thư 🌸",
-                            description: formattedDesc,
+                            title: "🌸 Nhận được feedback xinh iu từ web!",
+                            description: "Có một bạn độc giả vừa để lại vài dòng nhắn gửi ấm áp nè:\n\u200B",
                             color: 16752795,
+                            fields: [
+                                { 
+                                    name: "✨ Nhân vật", 
+                                    value: `> **${charName}**\n\u200B`, 
+                                    inline: false 
+                                },
+                                { 
+                                    name: "🕒 Thời gian", 
+                                    value: `> *${timeStr}*\n\u200B`, 
+                                    inline: false 
+                                },
+                                { 
+                                    name: "💌 Lời nhắn gửi", 
+                                    value: `>>> ${content}\n\u200B`, 
+                                    inline: false 
+                                }
+                            ],
                             footer: {
                                 text: "Ngày Đây Mai Đó • Cảm ơn tình cảm của bạn ♡"
                             }
@@ -2077,6 +2070,7 @@ html
             document.getElementById('readerTag').innerText = mv.tag || "";
             document.getElementById('readerTitle').innerText = mv.title || "";
             
+            // Render nút tim trong modal đọc truyện nằm cạnh tag
             document.getElementById('readerLikeBtnSlot').innerHTML = renderNutTimHTML('manhvun', mv.id);
 
             const introEl = document.getElementById('readerIntro');
