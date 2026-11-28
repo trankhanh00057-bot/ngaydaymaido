@@ -1,4 +1,4 @@
-html
+</html>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -486,7 +486,7 @@ html
             width: 100%;
         }
 
-        /* ================= HIỆU ỨNG THẢ TIM SANG TRỌNG ================= */
+        /* ================= HIỆU ỨNG THẢ TIM ================= */
         @keyframes heartPop {
             0% { transform: scale(1); }
             45% { transform: scale(1.35); }
@@ -541,7 +541,6 @@ html
             animation: heartPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        /* Nút tim trên ảnh nhân vật */
         .char-img-like-btn {
             position: absolute;
             top: 14px;
@@ -745,7 +744,7 @@ html
         }
         .fb-btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(226, 168, 59, 0.5); }
 
-        /* ================= TAB 3: MẢNH VỤN ================= */
+        /* TAB 3: MẢNH VỤN */
         .manhvun-wrapper {
             width: 100%;
             max-width: 850px;
@@ -828,7 +827,7 @@ html
             gap: 10px;
         }
 
-        /* ================= MODAL ĐỌC TRÍCH ĐOẠN MẢNH VỤN ================= */
+        /* MODAL ĐỌC TRÍCH ĐOẠN */
         .mv-reader-overlay {
             display: none;
             position: fixed;
@@ -860,7 +859,6 @@ html
             margin-bottom: 18px;
             position: relative;
         }
-
         .mv-reader-top-row {
             display: flex;
             justify-content: space-between;
@@ -868,14 +866,12 @@ html
             gap: 12px;
             margin-bottom: 14px;
         }
-
         .mv-reader-tag-group {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
         }
-
         .mv-reader-tag {
             display: inline-flex;
             align-items: center;
@@ -892,7 +888,6 @@ html
             text-shadow: none;
             margin-bottom: 0;
         }
-
         .mv-reader-close {
             font-size: 24px;
             color: #E2A83B;
@@ -906,7 +901,6 @@ html
             color: #FFF; 
             transform: scale(1.15);
         }
-
         .mv-reader-title {
             font-family: 'Playfair Display', serif;
             font-size: 1.6em;
@@ -960,7 +954,7 @@ html
             color: #0A2013;
         }
 
-        /* ================= MODAL HIỂN THỊ CHAR RANDOM ================= */
+        /* MODAL RANDOM */
         .random-modal-overlay {
             display: none;
             position: fixed;
@@ -1002,9 +996,7 @@ html
             display: flex;
             flex-direction: column;
         }
-        .random-card-wrapper {
-            padding: 14px;
-        }
+        .random-card-wrapper { padding: 14px; }
         .random-footer-actions {
             display: flex;
             gap: 10px;
@@ -1030,7 +1022,7 @@ html
             color: #0A2013;
         }
 
-        /* ================= MODAL NHẬP PASS ADMIN ================= */
+        /* MODAL AUTH ADMIN */
         .auth-modal-overlay {
             display: none;
             position: fixed;
@@ -1123,10 +1115,7 @@ html
             margin-bottom: 14px;
             min-height: 16px;
         }
-        .auth-btn-group {
-            display: flex;
-            gap: 10px;
-        }
+        .auth-btn-group { display: flex; gap: 10px; }
         .auth-btn-submit {
             flex: 1.4;
             background: linear-gradient(135deg, #E2A83B, #B88222);
@@ -1157,7 +1146,7 @@ html
         }
         .auth-btn-cancel:hover { background: rgba(255, 255, 255, 0.15); color: #FFF; }
 
-        /* ================= MODAL QUẢN TRỊ ADMIN ================= */
+        /* MODAL ADMIN */
         .admin-modal-overlay {
             display: none;
             position: fixed;
@@ -1195,11 +1184,7 @@ html
             font-size: 1.4em;
             margin: 0;
         }
-        .admin-tab-bar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
+        .admin-tab-bar { display: flex; gap: 8px; margin-bottom: 16px; }
         .admin-tab-btn {
             background: rgba(14, 42, 24, 0.85);
             border: 1px solid rgba(226, 168, 59, 0.4);
@@ -1210,10 +1195,7 @@ html
             cursor: pointer;
             font-weight: 600;
         }
-        .admin-tab-btn.active {
-            background: #E2A83B;
-            color: #0A2013;
-        }
+        .admin-tab-btn.active { background: #E2A83B; color: #0A2013; }
         .admin-item-row {
             display: flex;
             justify-content: space-between;
@@ -1235,12 +1217,9 @@ html
             cursor: pointer;
             margin-left: 6px;
         }
-        .btn-action-del {
-            background: #D32F2F;
-            color: #fff;
-        }
+        .btn-action-del { background: #D32F2F; color: #fff; }
 
-        /* ================= TỐI ƯU DI ĐỘNG ================= */
+        /* TỐI ƯU DI ĐỘNG */
         @media (max-width: 680px) {
             #page1 { padding: 16px 12px; }
             .intro-center-block { margin-top: -55px; }
@@ -1293,7 +1272,7 @@ html
     <!-- NÚT TRỞ VỀ -->
     <div class="global-back-btn" id="globalBackBtn" onclick="chuyenTrang(1)">Trở về</div>
 
-    <!-- NÚT BÁNH RĂNG QUẢN TRỊ BÍ MẬT DÀNH CHO BẠN -->
+    <!-- NÚT BÁNH RĂNG QUẢN TRỊ -->
     <div class="admin-cog-btn" onclick="moKhoaAdmin()" title="Quản trị nội dung">⚙</div>
 
     <!-- ================= TRANG 1 ================= -->
@@ -1404,11 +1383,10 @@ html
         </div>
     </div>
 
-    <!-- ================= MODAL ĐỌC TRÍCH ĐOẠN MẢNH VỤN ================= -->
+    <!-- ================= MODAL ĐỌC TRÍCH ĐOẠN ================= -->
     <div class="mv-reader-overlay" id="mvReaderModal" onclick="dongModalDocManhVun(event)">
         <div class="mv-reader-box" onclick="event.stopPropagation()">
             <div class="mv-reader-header">
-                <!-- CỤM TÊN VÀ NÚT TIM BÊN TRÁI, NÚT ✕ BÊN PHẢI HOÀN TOÀN TÁCH BIỆT -->
                 <div class="mv-reader-top-row">
                     <div class="mv-reader-tag-group">
                         <span class="mv-reader-tag" id="readerTag">#Nhân vật</span>
@@ -1416,7 +1394,6 @@ html
                     </div>
                     <span class="mv-reader-close" onclick="dongModalDocManhVun()">✕</span>
                 </div>
-
                 <h3 class="mv-reader-title" id="readerTitle">Tên mẩu truyện</h3>
             </div>
             <div class="mv-reader-intro-quote" id="readerIntro"></div>
@@ -1427,7 +1404,7 @@ html
         </div>
     </div>
 
-    <!-- ================= MODAL HIỂN THỊ CHAR TÙY DUYÊN ================= -->
+    <!-- ================= MODAL RANDOM CHAR ================= -->
     <div class="random-modal-overlay" id="randomModal">
         <div class="random-modal-box">
             <div class="random-modal-header">
@@ -1444,7 +1421,7 @@ html
         </div>
     </div>
 
-    <!-- ================= MODAL NHẬP PASS ADMIN SANG XỊN ================= -->
+    <!-- ================= MODAL NHẬP PASS ADMIN ================= -->
     <div class="auth-modal-overlay" id="adminAuthModal" onclick="if(event.target === this) dongModalAuthAdmin()">
         <div class="auth-modal-box">
             <div class="auth-modal-header">
@@ -1461,7 +1438,7 @@ html
         </div>
     </div>
 
-    <!-- ================= MODAL QUẢN TRỊ ADMIN CHO BẠN ================= -->
+    <!-- ================= MODAL QUẢN TRỊ ADMIN ================= -->
     <div class="admin-modal-overlay" id="adminModal">
         <div class="admin-modal-box">
             <div class="admin-modal-header">
@@ -1475,7 +1452,7 @@ html
                 <button class="admin-tab-btn" id="admTabBtn3" onclick="chuyenAdminTab(3)">Mảnh Vụn (Thêm / Sửa / Xóa)</button>
             </div>
 
-            <!-- FORM 1: THÊM HOẶC CẬP NHẬT NHÂN VẬT -->
+            <!-- FORM 1 -->
             <div id="admSection1">
                 <input type="hidden" id="admCharId">
                 <label class="fb-label">Tên nhân vật *</label>
@@ -1496,7 +1473,7 @@ html
                 <label class="fb-label">Tên Nút 1 (Mặc định là 'BL' hoặc 'User Bot')</label>
                 <input type="text" id="admBtnLabel1" class="fb-input" placeholder="User Bot">
 
-                <label class="fb-label">Link Chat 2 (Link Top / Link BG nếu có, để trống nếu chỉ 1 link)</label>
+                <label class="fb-label">Link Chat 2 (Link Top / Link BG nếu có)</label>
                 <input type="text" id="admCharLinkBG" class="fb-input" placeholder="https://aistudio.google.com/...">
 
                 <label class="fb-label">Tên Nút 2 (Mặc định là 'BG' hoặc 'User Top')</label>
@@ -1508,12 +1485,12 @@ html
                 <button class="fb-btn-submit" onclick="luuNhanVatLenCloud()">✓ Lưu Lên Đám Mây (Ai Cũng Thấy)</button>
             </div>
 
-            <!-- FORM 2: DANH SÁCH NHÂN VẬT ĐỂ SỬA HOẶC XÓA -->
+            <!-- FORM 2 -->
             <div id="admSection2" style="display:none; max-height:420px; overflow-y:auto;">
                 <div id="admCharList"></div>
             </div>
 
-            <!-- FORM 3: THÊM / SỬA / XÓA MẢNH VỤN -->
+            <!-- FORM 3 -->
             <div id="admSection3" style="display:none;">
                 <input type="hidden" id="admMvId">
                 <label class="fb-label">Tên nhân vật & Tiêu đề phụ *</label>
@@ -1523,24 +1500,23 @@ html
                 <input type="text" id="admMvTitle" class="fb-input" placeholder="Ví dụ: Vết Máu & Tách Trà Nguội">
 
                 <label class="fb-label">Vài ba dòng tâm sự / Lời ngỏ bên ngoài *</label>
-                <textarea id="admMvIntro" class="fb-textarea" rows="3" placeholder="Nhập vài dòng tâm sự ngắn hiển thị bên ngoài thẻ..."></textarea>
+                <textarea id="admMvIntro" class="fb-textarea" rows="3" placeholder="Nhập vài dòng tâm sự ngắn..."></textarea>
 
-                <label class="fb-label">Nội dung trích đoạn đầy đủ (hiển thị khi bấm vào thẻ) *</label>
-                <textarea id="admMvExcerpt" class="fb-textarea" rows="6" placeholder="Dán trọn vẹn đoạn truyện / trích đoạn..."></textarea>
+                <label class="fb-label">Nội dung trích đoạn đầy đủ *</label>
+                <textarea id="admMvExcerpt" class="fb-textarea" rows="6" placeholder="Dán trọn vẹn đoạn truyện..."></textarea>
 
                 <button type="button" id="admMvSubmitBtn" class="fb-btn-submit" onclick="luuManhVunLenCloud()">✓ Thêm Mảnh Vụn Lên Đám Mây</button>
                 <button type="button" id="admMvCancelBtn" onclick="huySuaManhVun()" style="display:none; width:100%; margin-top:9px; background:rgba(255,255,255,0.08); border:1px solid #aaa; color:#FFFDF7; padding:9px; border-radius:12px; cursor:pointer; font-family:'Be Vietnam Pro',sans-serif; font-size:13px;">✕ Hủy Bỏ Chỉnh Sửa</button>
 
-                <!-- DANH SÁCH MẢNH VỤN ĐỂ SỬA HOẶC XÓA -->
                 <div style="margin-top:22px; border-top:1px dashed rgba(226,168,59,0.3); padding-top:14px;">
-                    <h4 style="color:#E2A83B; font-size:13.5px; margin-bottom:10px; font-family:'Be Vietnam Pro',sans-serif;">Danh Sách Mảnh Vụn (Bấm Sửa Hoặc Xóa):</h4>
+                    <h4 style="color:#E2A83B; font-size:13.5px; margin-bottom:10px; font-family:'Be Vietnam Pro',sans-serif;">Danh Sách Mảnh Vụn:</h4>
                     <div id="admManhVunList"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ================= SCRIPT XỬ LÝ SIÊU TỐC & CLOUD SYNC ================= -->
+    <!-- ================= SCRIPT XỬ LÝ SIÊU TỐC ================= -->
     <script>
         const backBtn = document.getElementById("globalBackBtn");
         const p1 = document.getElementById("page1");
@@ -1548,11 +1524,10 @@ html
         const titleMainText = document.getElementById("titleMainText");
         let currentActiveTag = "Tất cả";
 
-        /* ================= 1. MẬT KHẨU ADMIN & CONFIG ================= */
+        /* CONFIG */
         const ADMIN_PASSWORD = "642607";
         const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1575863426490695762/_leYOzpxC8tgrD8-ZA1uPi3BmoDBTdICEM9agSN43YLI9EwM__93_kAz5l0mbZVqV-pP";
 
-        // FIREBASE CONFIG:
         const firebaseConfig = {
             apiKey: "AIzaSyAEg2o1yH90p0ny8EUhiGShYN0v6oRcd64",
             authDomain: "xngna-46f05.firebaseapp.com",
@@ -1572,10 +1547,9 @@ html
             console.error("Lỗi khởi tạo Firebase:", e);
         }
 
-        /* DỮ LIỆU LƯỢT THÍCH ĐỒNG BỘ */
         let likesData = { char: {}, manhvun: {} };
 
-        /* ================= 2. DỮ LIỆU BAN ĐẦU ================= */
+        /* DANH SÁCH NHÂN VẬT GỐC */
         const danhSachCharGoc = [
             {
                 id: 1711800000013,
@@ -1710,59 +1684,67 @@ html
             }
         ];
 
-        let danhSachChar = danhSachCharGoc;
+        // Khôi phục bộ nhớ máy nếu có
+        let savedChars = localStorage.getItem('local_chars_cache');
+        let danhSachChar = savedChars ? JSON.parse(savedChars) : danhSachCharGoc;
         let danhSachManhVun = [];
 
-        window.onload = function() {
+        /* ================= VẼ GIAO DIỆN NGAY TỨC THÌ (CHỐNG TRẮNG TRANG) ================= */
+        function khoiTaoNgayLapTuc() {
+            renderCharGrid();
+            renderManhVunGrid();
+        }
+        // Gọi lập tức:
+        khoiTaoNgayLapTuc();
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCharGrid();
+            renderManhVunGrid();
+
             if (db) {
-                // ĐỒNG BỘ LƯỢT THÍCH TỪ FIREBASE
+                // Đồng bộ lượt thích
                 db.ref('likes').on('value', snapshot => {
                     const data = snapshot.val();
                     likesData = data || { char: {}, manhvun: {} };
                     if (!likesData.char) likesData.char = {};
                     if (!likesData.manhvun) likesData.manhvun = {};
                     capNhatTatCaNutTim();
-                });
+                }, () => {});
 
-                // ĐỒNG BỘ VÀ TỰ ĐỘNG CẬP NHẬT CHAR MỚI VÀO FIREBASE
+                // Đồng bộ nhân vật an toàn
                 db.ref('characters').on('value', snapshot => {
-                    let data = snapshot.val();
-                    if (data && Array.isArray(data) && data.length > 0) {
-                        const exists = data.some(c => c && (c.id === 1711800000013 || c.name === "Lê Quang Tùng"));
-                        if (!exists) {
-                            data.unshift(danhSachCharGoc[0]);
-                            db.ref('characters').set(data);
+                    try {
+                        let data = snapshot.val();
+                        if (data) {
+                            let list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+                            if (list.length > 0) {
+                                danhSachChar = list;
+                                localStorage.setItem('local_chars_cache', JSON.stringify(danhSachChar));
+                                renderCharGrid();
+                            }
                         }
-                        danhSachChar = data;
-                    } else {
-                        db.ref('characters').set(danhSachCharGoc);
-                        danhSachChar = danhSachCharGoc;
-                    }
+                    } catch(e) {}
+                }, () => {
                     renderCharGrid();
                 });
 
-                // ĐỒNG BỘ MẢNH VỤN TỪ FIREBASE
+                // Đồng bộ mảnh vụn
                 db.ref('manhvun').on('value', snapshot => {
-                    const data = snapshot.val();
-                    if (data) {
-                        const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
-                        danhSachManhVun = list.filter(item => item.id !== 1 && item.id !== 2 && item.id !== 3);
-                        if (list.length !== danhSachManhVun.length) {
-                            db.ref('manhvun').set(danhSachManhVun);
+                    try {
+                        const data = snapshot.val();
+                        if (data) {
+                            const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+                            danhSachManhVun = list.filter(item => item.id !== 1 && item.id !== 2 && item.id !== 3);
+                        } else {
+                            danhSachManhVun = [];
                         }
-                    } else {
-                        danhSachManhVun = [];
-                    }
-                    renderManhVunGrid();
-                });
-            } else {
-                renderCharGrid();
-                renderManhVunGrid();
+                        renderManhVunGrid();
+                    } catch(e) {}
+                }, () => {});
             }
-        };
+        });
 
-        /* ================= 3. HỆ THỐNG THẢ TIM HOÀN TOÀN ĐỐI XỨNG & ĐẦY ĐỦ ================= */
-        // Mã SVG trái tim chuẩn đối xứng hoàn chỉnh, không bao giờ bị cắt xén
+        /* ================= HỆ THỐNG THẢ TIM ================= */
         const HEART_SVG = `<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
 
         function renderNutTimHTML(type, id, extraClass = "") {
@@ -1782,9 +1764,7 @@ html
         }
 
         function xuLyThaTim(type, id, event) {
-            if (event) {
-                event.stopPropagation();
-            }
+            if (event) event.stopPropagation();
             const key = `liked_${type}_${id}`;
             const isLiked = localStorage.getItem(key) === "true";
 
@@ -1797,11 +1777,7 @@ html
             if (db) {
                 db.ref(`likes/${type}/${id}`).transaction(currentLikes => {
                     let val = (currentLikes || 0);
-                    if (isLiked) {
-                        return Math.max(0, val - 1);
-                    } else {
-                        return val + 1;
-                    }
+                    return isLiked ? Math.max(0, val - 1) : val + 1;
                 });
             } else {
                 if (!likesData[type]) likesData[type] = {};
@@ -1826,7 +1802,7 @@ html
             });
         }
 
-        /* ================= 4. CHUYỂN TRANG CHỦ <-> TRANG 2 ================= */
+        /* ================= CHUYỂN TRANG ================= */
         function chuyenTrang(soTrang) {
             if (soTrang === 2) {
                 titleMainText.style.animationPlayState = 'paused';
@@ -1845,7 +1821,7 @@ html
             }
         }
 
-        /* ================= 5. CHUYỂN TAB CÓ HIỆU ỨNG HÒA TAN ================= */
+        /* ================= CHUYỂN TAB ================= */
         function chuyenTab(tabName) {
             const tabs = [
                 { id: 'dauchan', btn: 'tabBtnDauChan', pane: 'tabContentDauChan' },
@@ -1868,7 +1844,7 @@ html
             });
         }
 
-        /* ================= 6. TÙY DUYÊN GẶP GỠ (RANDOM CHAR) ================= */
+        /* ================= TÙY DUYÊN GẶP GỠ ================= */
         function quayTuyDuyen() {
             if (!danhSachChar || danhSachChar.length === 0) {
                 alert("Hiện chưa có nhân vật nào!");
@@ -1919,7 +1895,7 @@ html
             document.getElementById("randomModal").style.display = "none";
         }
 
-        /* ================= 7. GỬI FEEDBACK DISCORD CÁCH ĐỀU, THÔNG THOÁNG ================= */
+        /* ================= GỬI FEEDBACK DISCORD ================= */
         function submitOneWayFeedback(event) {
             event.preventDefault();
             const charName = document.getElementById('fbCharName').value.trim();
@@ -1939,23 +1915,22 @@ html
                         username: "Hòm Thư Xinh Iu 💌",
                         avatar_url: "https://i.postimg.cc/fLHPLBZy/9b6ccf92-07e5-4dec-b368-aa877e72eca3.jpg",
                         embeds: [{
-                            title: "🌸 Nhận được feedback xinh iu từ web!",
-                            description: "Có một bạn độc giả vừa để lại vài dòng nhắn gửi ấm áp nè:\n\u200B",
+                            title: "🌸 THƯ MỚI TỪ ĐỘC GIẢ 🌸",
                             color: 16752795,
                             fields: [
                                 { 
-                                    name: "✨ Nhân vật", 
-                                    value: `> **${charName}**\n\u200B`, 
+                                    name: "✨  N H Â N   V Ậ T", 
+                                    value: `# 🌟「 ${charName.toUpperCase()} 」\n\u200B`, 
                                     inline: false 
                                 },
                                 { 
-                                    name: "🕒 Thời gian", 
-                                    value: `> *${timeStr}*\n\u200B`, 
+                                    name: "🕒  T H Ờ I   G I A N   G Ử I", 
+                                    value: `> ⏰ \`${timeStr}\`\n\u200B`, 
                                     inline: false 
                                 },
                                 { 
-                                    name: "💌 Lời nhắn gửi", 
-                                    value: `>>> ${content}\n\u200B`, 
+                                    name: "💌  L Ờ I   N H Ắ N   G Ử I", 
+                                    value: `>>> ❝ *${content}* ❞\n\u200B`, 
                                     inline: false 
                                 }
                             ],
@@ -1968,16 +1943,18 @@ html
             }
         }
 
-        /* ================= 8. RENDER DỮ LIỆU NHÂN VẬT ================= */
+        /* ================= RENDER DỮ LIỆU NHÂN VẬT ================= */
         function renderCharGrid() {
             const grid = document.getElementById("charGrid");
+            if (!grid) return;
             grid.innerHTML = "";
-            if (danhSachChar.length === 0) {
+            if (!danhSachChar || danhSachChar.length === 0) {
                 grid.innerHTML = `<div class="empty-placeholder">Chưa có dấu chân nào...</div>`;
                 return;
             }
 
             danhSachChar.forEach(c => {
+                if (!c) return;
                 const linkBL = (c.chatLinkBL || c.chatLink || "").trim();
                 const linkBG = (c.chatLinkBG || "").trim();
                 const hasBL = linkBL.startsWith('http');
@@ -1988,8 +1965,8 @@ html
                 const btn2Class = (label2.toLowerCase().includes("top")) ? "btn-top" : "btn-bg";
 
                 const card = document.createElement("div");
-                card.dataset.tags = c.tags;
-                card.dataset.genre = c.genre;
+                card.dataset.tags = c.tags || "";
+                card.dataset.genre = c.genre || "";
 
                 if (hasBL && hasBG) {
                     card.className = "char-card dual-link";
@@ -2036,8 +2013,9 @@ html
         /* RENDER MẢNH VỤN */
         function renderManhVunGrid() {
             const mvGrid = document.getElementById("manhVunGrid");
+            if (!mvGrid) return;
             mvGrid.innerHTML = "";
-            if (danhSachManhVun.length === 0) {
+            if (!danhSachManhVun || danhSachManhVun.length === 0) {
                 mvGrid.innerHTML = `<div class="empty-placeholder">Chưa có mẩu truyện nào... Bạn hãy bấm bánh răng ⚙ để thêm mảnh vụn đầu tiên nhé!</div>`;
                 return;
             }
@@ -2062,15 +2040,13 @@ html
             capNhatTatCaNutTim();
         }
 
-        /* MỞ / ĐÓNG MODAL ĐỌC TRÍCH ĐOẠN */
+        /* MODAL ĐỌC TRÍCH ĐOẠN */
         function moModalDocManhVun(index) {
             const mv = danhSachManhVun[index];
             if (!mv) return;
 
             document.getElementById('readerTag').innerText = mv.tag || "";
             document.getElementById('readerTitle').innerText = mv.title || "";
-            
-            // Render nút tim trong modal đọc truyện nằm cạnh tag
             document.getElementById('readerLikeBtnSlot').innerHTML = renderNutTimHTML('manhvun', mv.id);
 
             const introEl = document.getElementById('readerIntro');
@@ -2082,7 +2058,6 @@ html
             }
 
             document.getElementById('readerContent').innerText = mv.excerpt || "(Trích đoạn đang được cập nhật...)";
-
             document.getElementById('mvReaderModal').style.display = 'flex';
             capNhatTatCaNutTim();
         }
@@ -2094,7 +2069,7 @@ html
             document.getElementById('mvReaderModal').style.display = 'none';
         }
 
-        /* ================= 9. QUẢN TRỊ ADMIN ================= */
+        /* ================= QUẢN TRỊ ADMIN ================= */
         function moKhoaAdmin() {
             const modal = document.getElementById('adminAuthModal');
             const input = document.getElementById('adminPassInput');
@@ -2182,12 +2157,15 @@ html
                 danhSachChar.unshift(charObj);
             }
 
+            localStorage.setItem('local_chars_cache', JSON.stringify(danhSachChar));
+            renderCharGrid();
+
             if (db) {
                 db.ref('characters').set(danhSachChar).then(() => {
-                    alert("Đã cập nhật lên Đám mây! Tất cả mọi người đều thấy ngay lập tức!");
+                    alert("Đã cập nhật lên Đám mây thành công!");
+                }).catch(() => {
+                    alert("Đã lưu trên máy!");
                 });
-            } else {
-                renderCharGrid();
             }
 
             document.getElementById('admCharId').value = '';
@@ -2205,6 +2183,7 @@ html
 
         function renderAdmCharList() {
             const listEl = document.getElementById('admCharList');
+            if (!listEl) return;
             listEl.innerHTML = "";
             danhSachChar.forEach((c, index) => {
                 const row = document.createElement("div");
@@ -2238,9 +2217,8 @@ html
         function xoaNhanVat(index) {
             if (confirm(`Bạn có chắc muốn xóa nhân vật ${danhSachChar[index].name}?`)) {
                 danhSachChar.splice(index, 1);
-                if (db) {
-                    db.ref('characters').set(danhSachChar);
-                }
+                localStorage.setItem('local_chars_cache', JSON.stringify(danhSachChar));
+                if (db) db.ref('characters').set(danhSachChar);
                 renderCharGrid();
                 renderAdmCharList();
             }
@@ -2271,12 +2249,11 @@ html
                 danhSachManhVun.unshift({ id: Date.now(), tag, title, intro, excerpt });
             }
 
+            renderManhVunGrid();
             if (db) {
                 db.ref('manhvun').set(danhSachManhVun).then(() => {
-                    alert(idVal ? "Đã cập nhật Mảnh vụn thành công!" : "Đã thêm Mảnh vụn lên Đám mây! Ai vào web cũng thấy ngay!");
+                    alert("Đã lưu Mảnh vụn thành công!");
                 });
-            } else {
-                renderManhVunGrid();
             }
 
             huySuaManhVun();
@@ -2336,15 +2313,13 @@ html
         function xoaManhVun(index) {
             if (confirm(`Bạn có chắc muốn xóa mẩu truyện "${danhSachManhVun[index].title}"?`)) {
                 danhSachManhVun.splice(index, 1);
-                if (db) {
-                    db.ref('manhvun').set(danhSachManhVun);
-                }
+                if (db) db.ref('manhvun').set(danhSachManhVun);
                 renderManhVunGrid();
                 renderAdmManhVunList();
             }
         }
 
-        /* ================= 10. BỘ LỌC THÔNG MINH ================= */
+        /* ================= BỘ LỌC ================= */
         function chonTag(tag) {
             currentActiveTag = tag;
             const buttons = document.querySelectorAll('.quick-tag-pill');
