@@ -1518,15 +1518,28 @@ html
 
     <!-- ================= SCRIPT CHUẨN XÁC, AN TOÀN TUYỆT ĐỐI ================= -->
     <script>
-        /* 1. KHAI BÁO HẰNG SỐ TRƯỚC TIÊN - TRÁNH LỖI TDZ */
+        /* 1. HẰNG SỐ & CONFIG */
         const ADMIN_PASSWORD = "642607";
         const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1575863426490695762/_leYOzpxC8tgrD8-ZA1uPi3BmoDBTdICEM9agSN43YLI9EwM__93_kAz5l0mbZVqV-pP";
         const HEART_SVG = `<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
 
         let currentActiveTag = "Tất cả";
-        let likesData = { char: {}, manhvun: {} };
 
-        /* 2. DANH SÁCH NHÂN VẬT GỐC */
+        /* 2. KHỞI TẠO BỘ NHỚ LIKES ĐA TẦNG - TỰ ĐỘNG KHÔI PHỤC */
+        let likesData = { char: {}, manhvun: {} };
+        try {
+            const cachedLikes = localStorage.getItem('local_likes_cache');
+            if (cachedLikes) {
+                const parsed = JSON.parse(cachedLikes);
+                if (parsed && typeof parsed === 'object') {
+                    likesData = parsed;
+                }
+            }
+        } catch(e) {}
+        if (!likesData.char) likesData.char = {};
+        if (!likesData.manhvun) likesData.manhvun = {};
+
+        /* 3. DANH SÁCH NHÂN VẬT GỐC */
         const danhSachCharGoc = [
             {
                 id: 1711800000013,
@@ -1661,7 +1674,6 @@ html
             }
         ];
 
-        /* Khôi phục an toàn */
         let danhSachChar = [...danhSachCharGoc];
         try {
             const saved = localStorage.getItem('local_chars_cache');
@@ -1671,13 +1683,18 @@ html
                     danhSachChar = parsed;
                 }
             }
-        } catch(e) {
-            danhSachChar = [...danhSachCharGoc];
-        }
+        } catch(e) {}
 
         let danhSachManhVun = [];
+        try {
+            const savedMv = localStorage.getItem('local_mv_cache');
+            if (savedMv) {
+                const parsedMv = JSON.parse(savedMv);
+                if (Array.isArray(parsedMv)) danhSachManhVun = parsedMv;
+            }
+        } catch(e) {}
 
-        /* KHỞI TẠO FIREBASE NẾU CÓ */
+        /* 4. KHỞI TẠO FIREBASE */
         const firebaseConfig = {
             apiKey: "AIzaSyAEg2o1yH90p0ny8EUhiGShYN0v6oRcd64",
             authDomain: "xngna-46f05.firebaseapp.com",
@@ -1697,16 +1714,50 @@ html
             console.error("Lỗi Firebase:", e);
         }
 
-        /* HÀM RENDER NÚT TIM AN TOÀN */
-        function renderNutTimHTML(type, id, extraClass = "") {
-            const key = `liked_${type}_${id}`;
-            const isLiked = localStorage.getItem(key) === "true";
-            const count = (likesData[type] && likesData[type][id]) ? likesData[type][id] : 0;
+        /* 5. CÁC HÀM TRUY XUẤT TIM THÔNG MINH (DÒ CẢ ID LẪN TÊN) */
+        function getLikeCount(type, id, name) {
+            if (!likesData) return 0;
+            let c = 0;
+            if (likesData[type]) {
+                if (likesData[type][id] !== undefined) c = likesData[type][id];
+                else if (name && likesData[type][name] !== undefined) c = likesData[type][name];
+            } else if (likesData[id] !== undefined) {
+                c = likesData[id];
+            } else if (name && likesData[name] !== undefined) {
+                c = likesData[name];
+            } else if (likesData.characters) {
+                if (likesData.characters[id] !== undefined) c = likesData.characters[id];
+                else if (name && likesData.characters[name] !== undefined) c = likesData.characters[name];
+            }
+            return Number(c) || 0;
+        }
+
+        function isLikedByUser(type, id, name) {
+            if (localStorage.getItem(`liked_${type}_${id}`) === "true") return true;
+            if (localStorage.getItem(`liked_${id}`) === "true") return true;
+            if (name && localStorage.getItem(`liked_${name}`) === "true") return true;
+            return false;
+        }
+
+        function setLikedByUser(type, id, name, liked) {
+            if (liked) {
+                localStorage.setItem(`liked_${type}_${id}`, "true");
+            } else {
+                localStorage.removeItem(`liked_${type}_${id}`);
+                localStorage.removeItem(`liked_${id}`);
+                if (name) localStorage.removeItem(`liked_${name}`);
+            }
+        }
+
+        function renderNutTimHTML(type, id, name = "", extraClass = "") {
+            const isLiked = isLikedByUser(type, id, name);
+            const count = getLikeCount(type, id, name);
             return `
                 <div class="heart-btn-custom ${extraClass} ${isLiked ? 'liked' : ''}" 
                      data-like-type="${type}" 
                      data-like-id="${id}" 
-                     onclick="xuLyThaTim('${type}', ${id}, event)"
+                     data-like-name="${name}"
+                     onclick="xuLyThaTim('${type}', '${id}', '${name}', event)"
                      title="${isLiked ? 'Bỏ thích' : 'Yêu thích'}">
                     ${HEART_SVG}
                     <span class="like-number">${count}</span>
@@ -1714,7 +1765,50 @@ html
             `;
         }
 
-        /* HÀM VẼ DANH SÁCH NHÂN VẬT */
+        function capNhatTatCaNutTim() {
+            const buttons = document.querySelectorAll('[data-like-type][data-like-id]');
+            buttons.forEach(btn => {
+                const type = btn.getAttribute('data-like-type');
+                const id = btn.getAttribute('data-like-id');
+                const name = btn.getAttribute('data-like-name') || '';
+
+                const isLiked = isLikedByUser(type, id, name);
+                const count = getLikeCount(type, id, name);
+
+                btn.classList.toggle('liked', isLiked);
+                btn.title = isLiked ? "Bỏ thích" : "Yêu thích";
+                const numEl = btn.querySelector('.like-number');
+                if (numEl) numEl.innerText = count;
+            });
+        }
+
+        function xuLyThaTim(type, id, name, event) {
+            if (event) event.stopPropagation();
+            const isLiked = isLikedByUser(type, id, name);
+            const newLiked = !isLiked;
+            setLikedByUser(type, id, name, newLiked);
+
+            if (!likesData[type]) likesData[type] = {};
+            let currentVal = getLikeCount(type, id, name);
+            let newVal = newLiked ? currentVal + 1 : Math.max(0, currentVal - 1);
+            likesData[type][id] = newVal;
+            if (name) likesData[type][name] = newVal;
+
+            try { localStorage.setItem('local_likes_cache', JSON.stringify(likesData)); } catch(e){}
+            capNhatTatCaNutTim();
+
+            if (db) {
+                db.ref(`likes/${type}/${id}`).transaction(currentLikes => {
+                    let val = (currentLikes || 0);
+                    return newLiked ? val + 1 : Math.max(0, val - 1);
+                });
+                if (name) {
+                    db.ref(`likes/${type}/${name}`).set(newVal);
+                }
+            }
+        }
+
+        /* 6. HÀM VẼ GIAO DIỆN */
         function renderCharGrid() {
             const grid = document.getElementById("charGrid");
             if (!grid) return;
@@ -1743,7 +1837,7 @@ html
                     card.className = "char-card dual-link";
                     card.innerHTML = `
                         <div class="char-img-box">
-                            ${renderNutTimHTML('char', c.id, 'char-img-like-btn')}
+                            ${renderNutTimHTML('char', c.id, c.name, 'char-img-like-btn')}
                             <img src="${c.img}" class="char-img" alt="${c.name}" referrerpolicy="no-referrer" loading="lazy">
                             <div class="char-img-fade"></div>
                         </div>
@@ -1765,7 +1859,7 @@ html
                     }
                     card.innerHTML = `
                         <div class="char-img-box">
-                            ${renderNutTimHTML('char', c.id, 'char-img-like-btn')}
+                            ${renderNutTimHTML('char', c.id, c.name, 'char-img-like-btn')}
                             <img src="${c.img}" class="char-img" alt="${c.name}" referrerpolicy="no-referrer" loading="lazy">
                             <div class="char-img-fade"></div>
                         </div>
@@ -1782,7 +1876,6 @@ html
             locNhanVat();
         }
 
-        /* HÀM VẼ DANH SÁCH MẢNH VỤN */
         function renderManhVunGrid() {
             const mvGrid = document.getElementById("manhVunGrid");
             if (!mvGrid) return;
@@ -1801,7 +1894,7 @@ html
                 card.innerHTML = `
                     <div class="mv-header">
                         <span class="mv-char-tag">${mv.tag}</span>
-                        ${renderNutTimHTML('manhvun', mv.id)}
+                        ${renderNutTimHTML('manhvun', mv.id, mv.title)}
                     </div>
                     <h4 class="mv-title">${mv.title}</h4>
                     <p class="mv-intro">${introDisplay}</p>
@@ -1812,98 +1905,58 @@ html
             capNhatTatCaNutTim();
         }
 
-        /* 3. KÍCH HOẠT HIỂN THỊ NGAY TỨC THÌ KHI MỞ TRANG */
+        /* 7. KÍCH HOẠT HIỂN THỊ VÀ ĐỒNG BỘ TRỰC TIẾP TỨC THÌ */
         renderCharGrid();
         renderManhVunGrid();
+        capNhatTatCaNutTim();
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderCharGrid();
-            renderManhVunGrid();
-
-            if (db) {
-                // Lắng nghe lượt tim
-                db.ref('likes').on('value', snapshot => {
-                    const data = snapshot.val();
-                    likesData = data || { char: {}, manhvun: {} };
+        if (db) {
+            // Lắng nghe và kéo toàn bộ tim về
+            db.ref('likes').on('value', snapshot => {
+                const data = snapshot.val();
+                if (data && typeof data === 'object') {
+                    likesData = Object.assign({}, likesData, data);
                     if (!likesData.char) likesData.char = {};
                     if (!likesData.manhvun) likesData.manhvun = {};
+                    try { localStorage.setItem('local_likes_cache', JSON.stringify(likesData)); } catch(e){}
                     capNhatTatCaNutTim();
-                }, () => {});
-
-                // Lắng nghe nhân vật từ Cloud
-                db.ref('characters').on('value', snapshot => {
-                    try {
-                        let data = snapshot.val();
-                        if (data) {
-                            let list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
-                            if (list.length > 0) {
-                                danhSachChar = list;
-                                localStorage.setItem('local_chars_cache', JSON.stringify(danhSachChar));
-                                renderCharGrid();
-                            }
-                        }
-                    } catch(e) {}
-                }, () => {
-                    renderCharGrid();
-                });
-
-                // Lắng nghe mảnh vụn từ Cloud
-                db.ref('manhvun').on('value', snapshot => {
-                    try {
-                        const data = snapshot.val();
-                        if (data) {
-                            const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
-                            danhSachManhVun = list.filter(item => item.id !== 1 && item.id !== 2 && item.id !== 3);
-                        } else {
-                            danhSachManhVun = [];
-                        }
-                        renderManhVunGrid();
-                    } catch(e) {}
-                }, () => {});
-            }
-        });
-
-        /* THẢ TIM */
-        function xuLyThaTim(type, id, event) {
-            if (event) event.stopPropagation();
-            const key = `liked_${type}_${id}`;
-            const isLiked = localStorage.getItem(key) === "true";
-
-            if (isLiked) {
-                localStorage.removeItem(key);
-            } else {
-                localStorage.setItem(key, "true");
-            }
-
-            if (db) {
-                db.ref(`likes/${type}/${id}`).transaction(currentLikes => {
-                    let val = (currentLikes || 0);
-                    return isLiked ? Math.max(0, val - 1) : val + 1;
-                });
-            } else {
-                if (!likesData[type]) likesData[type] = {};
-                let val = (likesData[type][id] || 0);
-                likesData[type][id] = isLiked ? Math.max(0, val - 1) : val + 1;
-                capNhatTatCaNutTim();
-            }
-        }
-
-        function capNhatTatCaNutTim() {
-            const buttons = document.querySelectorAll('[data-like-type][data-like-id]');
-            buttons.forEach(btn => {
-                const type = btn.getAttribute('data-like-type');
-                const id = btn.getAttribute('data-like-id');
-                const isLiked = localStorage.getItem(`liked_${type}_${id}`) === "true";
-                const count = (likesData[type] && likesData[type][id]) ? likesData[type][id] : 0;
-
-                btn.classList.toggle('liked', isLiked);
-                btn.title = isLiked ? "Bỏ thích" : "Yêu thích";
-                const numEl = btn.querySelector('.like-number');
-                if (numEl) numEl.innerText = count;
+                }
+            }, err => {
+                console.warn("Lỗi đọc likes:", err);
             });
+
+            // Lắng nghe nhân vật từ Cloud
+            db.ref('characters').on('value', snapshot => {
+                try {
+                    let data = snapshot.val();
+                    if (data) {
+                        let list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+                        if (list.length > 0) {
+                            danhSachChar = list;
+                            localStorage.setItem('local_chars_cache', JSON.stringify(danhSachChar));
+                            renderCharGrid();
+                        }
+                    }
+                } catch(e) {}
+            }, () => {});
+
+            // Lắng nghe mảnh vụn từ Cloud
+            db.ref('manhvun').on('value', snapshot => {
+                try {
+                    const data = snapshot.val();
+                    if (data) {
+                        const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+                        danhSachManhVun = list.filter(item => item && item.id !== 1 && item.id !== 2 && item.id !== 3);
+                        localStorage.setItem('local_mv_cache', JSON.stringify(danhSachManhVun));
+                    } else {
+                        danhSachManhVun = [];
+                    }
+                    renderManhVunGrid();
+                } catch(e) {}
+            }, () => {});
         }
 
-        /* CHUYỂN TRANG 1 & 2 */
+        /* 8. CÁC HÀM TƯƠNG TÁC GIAO DIỆN */
         function chuyenTrang(soTrang) {
             const p1 = document.getElementById("page1");
             const p2 = document.getElementById("page2");
@@ -1927,7 +1980,6 @@ html
             }
         }
 
-        /* CHUYỂN TAB */
         function chuyenTab(tabName) {
             const tabs = [
                 { id: 'dauchan', btn: 'tabBtnDauChan', pane: 'tabContentDauChan' },
@@ -1952,7 +2004,6 @@ html
             });
         }
 
-        /* TÙY DUYÊN GẶP GỠ */
         function quayTuyDuyen() {
             if (!danhSachChar || danhSachChar.length === 0) {
                 alert("Hiện chưa có nhân vật nào!");
@@ -1975,7 +2026,7 @@ html
             slot.innerHTML = `
                 <div class="char-card" style="box-shadow:none; border:none; margin:0 auto;">
                     <div class="char-img-box" style="height:360px;">
-                        ${renderNutTimHTML('char', c.id, 'char-img-like-btn')}
+                        ${renderNutTimHTML('char', c.id, c.name, 'char-img-like-btn')}
                         <img src="${c.img}" class="char-img" alt="${c.name}" referrerpolicy="no-referrer">
                         <div class="char-img-fade"></div>
                     </div>
@@ -2003,7 +2054,7 @@ html
             document.getElementById("randomModal").style.display = "none";
         }
 
-        /* GỬI FEEDBACK DISCORD KIỂU CÁCH NỔI BẬT */
+        /* 9. GỬI FEEDBACK DISCORD */
         function submitOneWayFeedback(event) {
             event.preventDefault();
             const charName = document.getElementById('fbCharName').value.trim();
@@ -2051,14 +2102,14 @@ html
             }
         }
 
-        /* MODAL ĐỌC TRÍCH ĐOẠN */
+        /* 10. MODAL ĐỌC TRÍCH ĐOẠN */
         function moModalDocManhVun(index) {
             const mv = danhSachManhVun[index];
             if (!mv) return;
 
             document.getElementById('readerTag').innerText = mv.tag || "";
             document.getElementById('readerTitle').innerText = mv.title || "";
-            document.getElementById('readerLikeBtnSlot').innerHTML = renderNutTimHTML('manhvun', mv.id);
+            document.getElementById('readerLikeBtnSlot').innerHTML = renderNutTimHTML('manhvun', mv.id, mv.title);
 
             const introEl = document.getElementById('readerIntro');
             if (mv.intro && mv.intro.trim() !== "") {
@@ -2080,7 +2131,7 @@ html
             document.getElementById('mvReaderModal').style.display = 'none';
         }
 
-        /* QUẢN TRỊ ADMIN */
+        /* 11. BẢNG ADMIN */
         function moKhoaAdmin() {
             const modal = document.getElementById('adminAuthModal');
             const input = document.getElementById('adminPassInput');
@@ -2235,7 +2286,6 @@ html
             }
         }
 
-        /* QUẢN TRỊ MẢNH VỤN */
         function luuManhVunLenCloud() {
             const idVal = document.getElementById('admMvId').value;
             const tag = document.getElementById('admMvTag').value.trim();
@@ -2330,7 +2380,7 @@ html
             }
         }
 
-        /* BỘ LỌC THÔNG MINH */
+        /* 12. BỘ LỌC THÔNG MINH */
         function chonTag(tag) {
             currentActiveTag = tag;
             const buttons = document.querySelectorAll('.quick-tag-pill');
