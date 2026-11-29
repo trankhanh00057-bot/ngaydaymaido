@@ -1,4 +1,4 @@
-</html>
+html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -262,7 +262,7 @@
         }
         .social-btn svg { width: 17px; height: 17px; }
 
-        /* ================= TRANG 2: THẾ GIỚI PHÍA SAU ================= */
+        /* ================= TRANG 2 ================= */
         #page2 { 
             position: absolute;
             top: 0;
@@ -331,7 +331,7 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
-        /* KHUNG CHUYỂN TAB MƯỢT */
+        /* KHUNG CHUYỂN TAB */
         .tab-viewport {
             position: relative;
             width: 100%;
@@ -1516,40 +1516,17 @@
         </div>
     </div>
 
-    <!-- ================= SCRIPT XỬ LÝ SIÊU TỐC ================= -->
+    <!-- ================= SCRIPT CHUẨN XÁC, AN TOÀN TUYỆT ĐỐI ================= -->
     <script>
-        const backBtn = document.getElementById("globalBackBtn");
-        const p1 = document.getElementById("page1");
-        const p2 = document.getElementById("page2");
-        const titleMainText = document.getElementById("titleMainText");
-        let currentActiveTag = "Tất cả";
-
-        /* CONFIG */
+        /* 1. KHAI BÁO HẰNG SỐ TRƯỚC TIÊN - TRÁNH LỖI TDZ */
         const ADMIN_PASSWORD = "642607";
         const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1575863426490695762/_leYOzpxC8tgrD8-ZA1uPi3BmoDBTdICEM9agSN43YLI9EwM__93_kAz5l0mbZVqV-pP";
+        const HEART_SVG = `<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAEg2o1yH90p0ny8EUhiGShYN0v6oRcd64",
-            authDomain: "xngna-46f05.firebaseapp.com",
-            databaseURL: "https://xngna-46f05-default-rtdb.firebaseio.com",
-            projectId: "xngna-46f05",
-            storageBucket: "xngna-46f05.firebasestorage.app",
-            messagingSenderId: "814556587387",
-            appId: "1:814556587387:web:3bac051214a9424fe789de",
-            measurementId: "G-YJFQV3N3T1"
-        };
-
-        let db = null;
-        try {
-            firebase.initializeApp(firebaseConfig);
-            db = firebase.database();
-        } catch(e) {
-            console.error("Lỗi khởi tạo Firebase:", e);
-        }
-
+        let currentActiveTag = "Tất cả";
         let likesData = { char: {}, manhvun: {} };
 
-        /* DANH SÁCH NHÂN VẬT GỐC */
+        /* 2. DANH SÁCH NHÂN VẬT GỐC */
         const danhSachCharGoc = [
             {
                 id: 1711800000013,
@@ -1684,69 +1661,43 @@
             }
         ];
 
-        // Khôi phục bộ nhớ máy nếu có
-        let savedChars = localStorage.getItem('local_chars_cache');
-        let danhSachChar = savedChars ? JSON.parse(savedChars) : danhSachCharGoc;
+        /* Khôi phục an toàn */
+        let danhSachChar = [...danhSachCharGoc];
+        try {
+            const saved = localStorage.getItem('local_chars_cache');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    danhSachChar = parsed;
+                }
+            }
+        } catch(e) {
+            danhSachChar = [...danhSachCharGoc];
+        }
+
         let danhSachManhVun = [];
 
-        /* ================= VẼ GIAO DIỆN NGAY TỨC THÌ (CHỐNG TRẮNG TRANG) ================= */
-        function khoiTaoNgayLapTuc() {
-            renderCharGrid();
-            renderManhVunGrid();
+        /* KHỞI TẠO FIREBASE NẾU CÓ */
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEg2o1yH90p0ny8EUhiGShYN0v6oRcd64",
+            authDomain: "xngna-46f05.firebaseapp.com",
+            databaseURL: "https://xngna-46f05-default-rtdb.firebaseio.com",
+            projectId: "xngna-46f05",
+            storageBucket: "xngna-46f05.firebasestorage.app",
+            messagingSenderId: "814556587387",
+            appId: "1:814556587387:web:3bac051214a9424fe789de",
+            measurementId: "G-YJFQV3N3T1"
+        };
+
+        let db = null;
+        try {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.database();
+        } catch(e) {
+            console.error("Lỗi Firebase:", e);
         }
-        // Gọi lập tức:
-        khoiTaoNgayLapTuc();
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderCharGrid();
-            renderManhVunGrid();
-
-            if (db) {
-                // Đồng bộ lượt thích
-                db.ref('likes').on('value', snapshot => {
-                    const data = snapshot.val();
-                    likesData = data || { char: {}, manhvun: {} };
-                    if (!likesData.char) likesData.char = {};
-                    if (!likesData.manhvun) likesData.manhvun = {};
-                    capNhatTatCaNutTim();
-                }, () => {});
-
-                // Đồng bộ nhân vật an toàn
-                db.ref('characters').on('value', snapshot => {
-                    try {
-                        let data = snapshot.val();
-                        if (data) {
-                            let list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
-                            if (list.length > 0) {
-                                danhSachChar = list;
-                                localStorage.setItem('local_chars_cache', JSON.stringify(danhSachChar));
-                                renderCharGrid();
-                            }
-                        }
-                    } catch(e) {}
-                }, () => {
-                    renderCharGrid();
-                });
-
-                // Đồng bộ mảnh vụn
-                db.ref('manhvun').on('value', snapshot => {
-                    try {
-                        const data = snapshot.val();
-                        if (data) {
-                            const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
-                            danhSachManhVun = list.filter(item => item.id !== 1 && item.id !== 2 && item.id !== 3);
-                        } else {
-                            danhSachManhVun = [];
-                        }
-                        renderManhVunGrid();
-                    } catch(e) {}
-                }, () => {});
-            }
-        });
-
-        /* ================= HỆ THỐNG THẢ TIM ================= */
-        const HEART_SVG = `<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
-
+        /* HÀM RENDER NÚT TIM AN TOÀN */
         function renderNutTimHTML(type, id, extraClass = "") {
             const key = `liked_${type}_${id}`;
             const isLiked = localStorage.getItem(key) === "true";
@@ -1763,6 +1714,156 @@
             `;
         }
 
+        /* HÀM VẼ DANH SÁCH NHÂN VẬT */
+        function renderCharGrid() {
+            const grid = document.getElementById("charGrid");
+            if (!grid) return;
+            grid.innerHTML = "";
+            if (!danhSachChar || danhSachChar.length === 0) {
+                grid.innerHTML = `<div class="empty-placeholder">Chưa có dấu chân nào...</div>`;
+                return;
+            }
+
+            danhSachChar.forEach(c => {
+                if (!c) return;
+                const linkBL = (c.chatLinkBL || c.chatLink || "").trim();
+                const linkBG = (c.chatLinkBG || "").trim();
+                const hasBL = linkBL.startsWith('http');
+                const hasBG = linkBG.startsWith('http');
+
+                const label1 = c.btnLabel1 || "BL";
+                const label2 = c.btnLabel2 || (c.genre && c.genre.includes("BG") ? "BG" : "Bản 2");
+                const btn2Class = (label2.toLowerCase().includes("top")) ? "btn-top" : "btn-bg";
+
+                const card = document.createElement("div");
+                card.dataset.tags = c.tags || "";
+                card.dataset.genre = c.genre || "";
+
+                if (hasBL && hasBG) {
+                    card.className = "char-card dual-link";
+                    card.innerHTML = `
+                        <div class="char-img-box">
+                            ${renderNutTimHTML('char', c.id, 'char-img-like-btn')}
+                            <img src="${c.img}" class="char-img" alt="${c.name}" referrerpolicy="no-referrer" loading="lazy">
+                            <div class="char-img-fade"></div>
+                        </div>
+                        <div class="char-content">
+                            <h3 class="char-name">${c.name}</h3>
+                            <div class="char-tags">${c.tags}</div>
+                            <div class="char-quote-desc">${c.story}</div>
+                            <div class="char-dual-actions">
+                                <button class="btn-version-pill btn-bl" onclick="event.stopPropagation(); window.open('${linkBL}', '_blank')">${label1}</button>
+                                <button class="btn-version-pill ${btn2Class}" onclick="event.stopPropagation(); window.open('${linkBG}', '_blank')">${label2}</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const singleLink = hasBL ? linkBL : (hasBG ? linkBG : "");
+                    card.className = "char-card single-link";
+                    if (singleLink) {
+                        card.setAttribute("onclick", `window.open('${singleLink}', '_blank')`);
+                    }
+                    card.innerHTML = `
+                        <div class="char-img-box">
+                            ${renderNutTimHTML('char', c.id, 'char-img-like-btn')}
+                            <img src="${c.img}" class="char-img" alt="${c.name}" referrerpolicy="no-referrer" loading="lazy">
+                            <div class="char-img-fade"></div>
+                        </div>
+                        <div class="char-content">
+                            <h3 class="char-name">${c.name}</h3>
+                            <div class="char-tags">${c.tags}</div>
+                            <div class="char-quote-desc">${c.story}</div>
+                        </div>
+                    `;
+                }
+                grid.appendChild(card);
+            });
+            capNhatTatCaNutTim();
+            locNhanVat();
+        }
+
+        /* HÀM VẼ DANH SÁCH MẢNH VỤN */
+        function renderManhVunGrid() {
+            const mvGrid = document.getElementById("manhVunGrid");
+            if (!mvGrid) return;
+            mvGrid.innerHTML = "";
+            if (!danhSachManhVun || danhSachManhVun.length === 0) {
+                mvGrid.innerHTML = `<div class="empty-placeholder">Chưa có mẩu truyện nào... Bạn hãy bấm bánh răng ⚙ để thêm mảnh vụn đầu tiên nhé!</div>`;
+                return;
+            }
+            danhSachManhVun.forEach((mv, index) => {
+                const card = document.createElement("div");
+                card.className = "manhvun-card";
+                card.onclick = () => moModalDocManhVun(index);
+                
+                const introDisplay = mv.intro || mv.excerpt || "";
+
+                card.innerHTML = `
+                    <div class="mv-header">
+                        <span class="mv-char-tag">${mv.tag}</span>
+                        ${renderNutTimHTML('manhvun', mv.id)}
+                    </div>
+                    <h4 class="mv-title">${mv.title}</h4>
+                    <p class="mv-intro">${introDisplay}</p>
+                    <div class="mv-read-hint">Bấm để đọc trọn vẹn trích đoạn ➔</div>
+                `;
+                mvGrid.appendChild(card);
+            });
+            capNhatTatCaNutTim();
+        }
+
+        /* 3. KÍCH HOẠT HIỂN THỊ NGAY TỨC THÌ KHI MỞ TRANG */
+        renderCharGrid();
+        renderManhVunGrid();
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCharGrid();
+            renderManhVunGrid();
+
+            if (db) {
+                // Lắng nghe lượt tim
+                db.ref('likes').on('value', snapshot => {
+                    const data = snapshot.val();
+                    likesData = data || { char: {}, manhvun: {} };
+                    if (!likesData.char) likesData.char = {};
+                    if (!likesData.manhvun) likesData.manhvun = {};
+                    capNhatTatCaNutTim();
+                }, () => {});
+
+                // Lắng nghe nhân vật từ Cloud
+                db.ref('characters').on('value', snapshot => {
+                    try {
+                        let data = snapshot.val();
+                        if (data) {
+                            let list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+                            if (list.length > 0) {
+                                danhSachChar = list;
+                                localStorage.setItem('local_chars_cache', JSON.stringify(danhSachChar));
+                                renderCharGrid();
+                            }
+                        }
+                    } catch(e) {}
+                }, () => {
+                    renderCharGrid();
+                });
+
+                // Lắng nghe mảnh vụn từ Cloud
+                db.ref('manhvun').on('value', snapshot => {
+                    try {
+                        const data = snapshot.val();
+                        if (data) {
+                            const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+                            danhSachManhVun = list.filter(item => item.id !== 1 && item.id !== 2 && item.id !== 3);
+                        } else {
+                            danhSachManhVun = [];
+                        }
+                        renderManhVunGrid();
+                    } catch(e) {}
+                }, () => {});
+            }
+        });
+
+        /* THẢ TIM */
         function xuLyThaTim(type, id, event) {
             if (event) event.stopPropagation();
             const key = `liked_${type}_${id}`;
@@ -1802,26 +1903,31 @@
             });
         }
 
-        /* ================= CHUYỂN TRANG ================= */
+        /* CHUYỂN TRANG 1 & 2 */
         function chuyenTrang(soTrang) {
+            const p1 = document.getElementById("page1");
+            const p2 = document.getElementById("page2");
+            const backBtn = document.getElementById("globalBackBtn");
+            const titleMainText = document.getElementById("titleMainText");
+
             if (soTrang === 2) {
-                titleMainText.style.animationPlayState = 'paused';
-                p1.classList.add("portal-zoom-out");
-                p2.classList.add("portal-open");
-                backBtn.classList.add("show-btn");
+                if (titleMainText) titleMainText.style.animationPlayState = 'paused';
+                if (p1) p1.classList.add("portal-zoom-out");
+                if (p2) p2.classList.add("portal-open");
+                if (backBtn) backBtn.classList.add("show-btn");
                 document.body.classList.remove("lock-scroll");
                 window.scrollTo({ top: 0, behavior: 'instant' });
             } else {
-                p2.classList.remove("portal-open");
-                p1.classList.remove("portal-zoom-out");
-                backBtn.classList.remove("show-btn");
+                if (p2) p2.classList.remove("portal-open");
+                if (p1) p1.classList.remove("portal-zoom-out");
+                if (backBtn) backBtn.classList.remove("show-btn");
                 document.body.classList.add("lock-scroll");
                 window.scrollTo({ top: 0, behavior: 'instant' });
-                titleMainText.style.animationPlayState = 'running';
+                if (titleMainText) titleMainText.style.animationPlayState = 'running';
             }
         }
 
-        /* ================= CHUYỂN TAB ================= */
+        /* CHUYỂN TAB */
         function chuyenTab(tabName) {
             const tabs = [
                 { id: 'dauchan', btn: 'tabBtnDauChan', pane: 'tabContentDauChan' },
@@ -1832,19 +1938,21 @@
             tabs.forEach(t => {
                 const btnEl = document.getElementById(t.btn);
                 const paneEl = document.getElementById(t.pane);
-                if (t.id === tabName) {
-                    btnEl.classList.add('active');
-                    paneEl.classList.remove('pane-hidden');
-                    paneEl.classList.add('pane-active');
-                } else {
-                    btnEl.classList.remove('active');
-                    paneEl.classList.remove('pane-active');
-                    paneEl.classList.add('pane-hidden');
+                if (btnEl && paneEl) {
+                    if (t.id === tabName) {
+                        btnEl.classList.add('active');
+                        paneEl.classList.remove('pane-hidden');
+                        paneEl.classList.add('pane-active');
+                    } else {
+                        btnEl.classList.remove('active');
+                        paneEl.classList.remove('pane-active');
+                        paneEl.classList.add('pane-hidden');
+                    }
                 }
             });
         }
 
-        /* ================= TÙY DUYÊN GẶP GỠ ================= */
+        /* TÙY DUYÊN GẶP GỠ */
         function quayTuyDuyen() {
             if (!danhSachChar || danhSachChar.length === 0) {
                 alert("Hiện chưa có nhân vật nào!");
@@ -1895,7 +2003,7 @@
             document.getElementById("randomModal").style.display = "none";
         }
 
-        /* ================= GỬI FEEDBACK DISCORD ================= */
+        /* GỬI FEEDBACK DISCORD KIỂU CÁCH NỔI BẬT */
         function submitOneWayFeedback(event) {
             event.preventDefault();
             const charName = document.getElementById('fbCharName').value.trim();
@@ -1943,103 +2051,6 @@
             }
         }
 
-        /* ================= RENDER DỮ LIỆU NHÂN VẬT ================= */
-        function renderCharGrid() {
-            const grid = document.getElementById("charGrid");
-            if (!grid) return;
-            grid.innerHTML = "";
-            if (!danhSachChar || danhSachChar.length === 0) {
-                grid.innerHTML = `<div class="empty-placeholder">Chưa có dấu chân nào...</div>`;
-                return;
-            }
-
-            danhSachChar.forEach(c => {
-                if (!c) return;
-                const linkBL = (c.chatLinkBL || c.chatLink || "").trim();
-                const linkBG = (c.chatLinkBG || "").trim();
-                const hasBL = linkBL.startsWith('http');
-                const hasBG = linkBG.startsWith('http');
-
-                const label1 = c.btnLabel1 || "BL";
-                const label2 = c.btnLabel2 || (c.genre && c.genre.includes("BG") ? "BG" : "Bản 2");
-                const btn2Class = (label2.toLowerCase().includes("top")) ? "btn-top" : "btn-bg";
-
-                const card = document.createElement("div");
-                card.dataset.tags = c.tags || "";
-                card.dataset.genre = c.genre || "";
-
-                if (hasBL && hasBG) {
-                    card.className = "char-card dual-link";
-                    card.innerHTML = `
-                        <div class="char-img-box">
-                            ${renderNutTimHTML('char', c.id, 'char-img-like-btn')}
-                            <img src="${c.img}" class="char-img" alt="${c.name}" referrerpolicy="no-referrer" loading="lazy" decoding="async">
-                            <div class="char-img-fade"></div>
-                        </div>
-                        <div class="char-content">
-                            <h3 class="char-name">${c.name}</h3>
-                            <div class="char-tags">${c.tags}</div>
-                            <div class="char-quote-desc">${c.story}</div>
-                            <div class="char-dual-actions">
-                                <button class="btn-version-pill btn-bl" onclick="event.stopPropagation(); window.open('${linkBL}', '_blank')">${label1}</button>
-                                <button class="btn-version-pill ${btn2Class}" onclick="event.stopPropagation(); window.open('${linkBG}', '_blank')">${label2}</button>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    const singleLink = hasBL ? linkBL : (hasBG ? linkBG : "");
-                    card.className = "char-card single-link";
-                    if (singleLink) {
-                        card.setAttribute("onclick", `window.open('${singleLink}', '_blank')`);
-                    }
-                    card.innerHTML = `
-                        <div class="char-img-box">
-                            ${renderNutTimHTML('char', c.id, 'char-img-like-btn')}
-                            <img src="${c.img}" class="char-img" alt="${c.name}" referrerpolicy="no-referrer" loading="lazy" decoding="async">
-                            <div class="char-img-fade"></div>
-                        </div>
-                        <div class="char-content">
-                            <h3 class="char-name">${c.name}</h3>
-                            <div class="char-tags">${c.tags}</div>
-                            <div class="char-quote-desc">${c.story}</div>
-                        </div>
-                    `;
-                }
-                grid.appendChild(card);
-            });
-            capNhatTatCaNutTim();
-        }
-
-        /* RENDER MẢNH VỤN */
-        function renderManhVunGrid() {
-            const mvGrid = document.getElementById("manhVunGrid");
-            if (!mvGrid) return;
-            mvGrid.innerHTML = "";
-            if (!danhSachManhVun || danhSachManhVun.length === 0) {
-                mvGrid.innerHTML = `<div class="empty-placeholder">Chưa có mẩu truyện nào... Bạn hãy bấm bánh răng ⚙ để thêm mảnh vụn đầu tiên nhé!</div>`;
-                return;
-            }
-            danhSachManhVun.forEach((mv, index) => {
-                const card = document.createElement("div");
-                card.className = "manhvun-card";
-                card.onclick = () => moModalDocManhVun(index);
-                
-                const introDisplay = mv.intro || mv.excerpt || "";
-
-                card.innerHTML = `
-                    <div class="mv-header">
-                        <span class="mv-char-tag">${mv.tag}</span>
-                        ${renderNutTimHTML('manhvun', mv.id)}
-                    </div>
-                    <h4 class="mv-title">${mv.title}</h4>
-                    <p class="mv-intro">${introDisplay}</p>
-                    <div class="mv-read-hint">Bấm để đọc trọn vẹn trích đoạn ➔</div>
-                `;
-                mvGrid.appendChild(card);
-            });
-            capNhatTatCaNutTim();
-        }
-
         /* MODAL ĐỌC TRÍCH ĐOẠN */
         function moModalDocManhVun(index) {
             const mv = danhSachManhVun[index];
@@ -2069,7 +2080,7 @@
             document.getElementById('mvReaderModal').style.display = 'none';
         }
 
-        /* ================= QUẢN TRỊ ADMIN ================= */
+        /* QUẢN TRỊ ADMIN */
         function moKhoaAdmin() {
             const modal = document.getElementById('adminAuthModal');
             const input = document.getElementById('adminPassInput');
@@ -2224,7 +2235,7 @@
             }
         }
 
-        /* ================= QUẢN TRỊ MẢNH VỤN ================= */
+        /* QUẢN TRỊ MẢNH VỤN */
         function luuManhVunLenCloud() {
             const idVal = document.getElementById('admMvId').value;
             const tag = document.getElementById('admMvTag').value.trim();
@@ -2319,7 +2330,7 @@
             }
         }
 
-        /* ================= BỘ LỌC ================= */
+        /* BỘ LỌC THÔNG MINH */
         function chonTag(tag) {
             currentActiveTag = tag;
             const buttons = document.querySelectorAll('.quick-tag-pill');
@@ -2330,7 +2341,8 @@
         }
 
         function locNhanVat() {
-            const query = document.getElementById("filterInput").value.toLowerCase().trim();
+            const filterEl = document.getElementById("filterInput");
+            const query = filterEl ? filterEl.value.toLowerCase().trim() : "";
             const cards = document.querySelectorAll(".char-card");
 
             cards.forEach(card => {
