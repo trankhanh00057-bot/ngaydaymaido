@@ -1499,7 +1499,7 @@ html
                 <label class="fb-label">Tên mẩu truyện *</label>
                 <input type="text" id="admMvTitle" class="fb-input" placeholder="Ví dụ: Vết Máu & Tách Trà Nguội">
 
-                <label class="fb-label">Vài ba dòng tâm sự / Lời ngỏ bên ngoài *</label>
+                <label class="fb-label">Vài ba dòng tâm sự / Lời ngỏ bên ngoài</label>
                 <textarea id="admMvIntro" class="fb-textarea" rows="3" placeholder="Nhập vài dòng tâm sự ngắn..."></textarea>
 
                 <label class="fb-label">Nội dung trích đoạn đầy đủ *</label>
@@ -1685,35 +1685,18 @@ html
             }
         } catch(e) {}
 
-        /* 4. TÌM LẠI MẢNH VỤN TỪ TẤT CẢ VÙNG NHỚ TRÁNH BỊ MẤT */
+        /* 4. KHÔI PHỤC VÀ DỌN DẸP SẠCH MẢNH VỤN TỪ LOCAL */
         let danhSachManhVun = [];
-        const possibleMvKeys = ['local_mv_cache', 'manhvun', 'danhSachManhVun', 'manh_vun', 'fragments', 'cached_manhvun'];
-        for (const k of possibleMvKeys) {
-            try {
-                const raw = localStorage.getItem(k);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        danhSachManhVun = parsed;
-                        break;
-                    }
+        try {
+            const raw = localStorage.getItem('local_mv_cache');
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) {
+                    // Tự động loại bỏ mẩu truyện mẫu không liên quan nếu còn sót lại
+                    danhSachManhVun = parsed.filter(item => item && item.id !== 1711800001001 && item.title !== "Vết Máu & Tách Trà Nguội");
                 }
-            } catch(e) {}
-        }
-
-        // Nếu máy hoàn toàn chưa từng có dữ liệu, nạp mẩu truyện mẫu chuẩn phong cách
-        if (danhSachManhVun.length === 0) {
-            danhSachManhVun = [
-                {
-                    id: 1711800001001,
-                    tag: "#Trần Gia Bách • Ngoại truyện",
-                    title: "Vết Máu & Tách Trà Nguội",
-                    intro: "Khi cán cân gãy vụn trong vũng máu, sinh tồn là thứ công lý duy nhất. Nhưng đêm nay, sau những cuộc thanh trừng đẫm máu, chỉ còn lại sự tĩnh lặng và hơi ấm của một người...",
-                    excerpt: "Gió đêm rít qua khe cửa kính của căn phòng làm việc trên tầng 32, mang theo cái lạnh thấu xương của thành phố về đêm.\n\nTrần Gia Bách ngồi tựa lưng vào chiếc ghế bọc da sờn cũ, cúc áo sơ mi đen mở hờ để lộ vết sẹo dài còn vương mùi thuốc sát trùng. Trên mặt bàn gỗ mun, tách trà hoa cúc đã nguội ngắt từ bao giờ.\n\nCánh cửa khẽ cọt kẹt mở ra. Cậu bước vào phòng, áo khoác còn đượm mùi sương đêm ẩm ướt.\n\n\"Anh không định ngủ à? Vết thương ở vai đã khâu lại chưa?\"\n\nGia Bách không ngẩng đầu ngay. Anh chỉ khẽ thở dài một tiếng thật khẽ, khóe môi khẽ cong lên một nét cười hiếm hoi:\n\n\"Chờ cậu về tôi mới yên tâm nhắm mắt được. Lại đây, pha cho tôi tách trà mới đi.\"",
-                    content: "Gió đêm rít qua khe cửa kính của căn phòng làm việc trên tầng 32, mang theo cái lạnh thấu xương của thành phố về đêm.\n\nTrần Gia Bách ngồi tựa lưng vào chiếc ghế bọc da sờn cũ, cúc áo sơ mi đen mở hờ để lộ vết sẹo dài còn vương mùi thuốc sát trùng. Trên mặt bàn gỗ mun, tách trà hoa cúc đã nguội ngắt từ bao giờ.\n\nCánh cửa khẽ cọt kẹt mở ra. Cậu bước vào phòng, áo khoác còn đượm mùi sương đêm ẩm ướt.\n\n\"Anh không định ngủ à? Vết thương ở vai đã khâu lại chưa?\"\n\nGia Bách không ngẩng đầu ngay. Anh chỉ khẽ thở dài một tiếng thật khẽ, khóe môi khẽ cong lên một nét cười hiếm hoi:\n\n\"Chờ cậu về tôi mới yên tâm nhắm mắt được. Lại đây, pha cho tôi tách trà mới đi.\""
-                }
-            ];
-        }
+            }
+        } catch(e) {}
 
         /* 5. KHỞI TẠO FIREBASE */
         const firebaseConfig = {
@@ -1829,7 +1812,7 @@ html
             }
         }
 
-        /* 7. HÀM VẼ GIAO DIỆN CHÍNH XÁC */
+        /* 7. HÀM VẼ GIAO DIỆN */
         function renderCharGrid() {
             const grid = document.getElementById("charGrid");
             if (!grid) return;
@@ -1911,7 +1894,6 @@ html
                 card.className = "manhvun-card";
                 card.onclick = () => moModalDocManhVun(index);
                 
-                // Đọc linh hoạt từ bất kỳ trường dữ liệu nào
                 const introDisplay = mv.intro || mv.loiNgo || mv.desc || mv.excerpt || mv.content || mv.story || "(Bấm để đọc trích đoạn...)";
 
                 card.innerHTML = `
@@ -1961,22 +1943,23 @@ html
                 } catch(e) {}
             }, () => {});
 
-            // Lắng nghe mảnh vụn từ Cloud (GIỮ NGUYÊN 100%, KHÔNG LỌC BỎ GÌ)
+            // Lắng nghe mảnh vụn từ Cloud: DỌN SẠCH CÁC TRUYỆN MẪU KHÔNG LIÊN QUAN
             db.ref('manhvun').on('value', snapshot => {
                 try {
                     const data = snapshot.val();
                     if (data) {
-                        const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
-                        if (list.length > 0) {
-                            danhSachManhVun = list;
-                            localStorage.setItem('local_mv_cache', JSON.stringify(danhSachManhVun));
-                            renderManhVunGrid();
-                        }
+                        let list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+                        // Lọc bỏ triệt để truyện mẫu "Vết Máu & Tách Trà Nguội"
+                        list = list.filter(item => item && item.id !== 1711800001001 && item.title !== "Vết Máu & Tách Trà Nguội");
+                        danhSachManhVun = list;
+                        localStorage.setItem('local_mv_cache', JSON.stringify(danhSachManhVun));
+                        renderManhVunGrid();
+                        renderAdmManhVunList();
                     } else {
-                        // Nếu trên Firebase trống, đồng bộ dữ liệu hiện tại lên Firebase để lưu vĩnh viễn
-                        if (danhSachManhVun.length > 0) {
-                            db.ref('manhvun').set(danhSachManhVun);
-                        }
+                        danhSachManhVun = [];
+                        localStorage.setItem('local_mv_cache', JSON.stringify([]));
+                        renderManhVunGrid();
+                        renderAdmManhVunList();
                     }
                 } catch(e) {}
             }, () => {});
@@ -2000,7 +1983,6 @@ html
                 introEl.style.display = "none";
             }
 
-            // Hỗ trợ hiển thị trọn vẹn dù lưu dưới bất kỳ tên trường nào
             const fullBody = mv.excerpt || mv.content || mv.story || mv.body || mv.text || mv.noiDung || introText || "(Trích đoạn đang được cập nhật...)";
             document.getElementById('readerContent').innerText = fullBody;
 
@@ -2317,7 +2299,7 @@ html
             }
         }
 
-        /* QUẢN TRỊ MẢNH VỤN ĐỒNG BỘ */
+        /* QUẢN TRỊ MẢNH VỤN: LƯU & XÓA TRIỆT ĐỂ */
         function luuManhVunLenCloud() {
             const idVal = document.getElementById('admMvId').value;
             const tag = document.getElementById('admMvTag').value.trim();
@@ -2419,10 +2401,20 @@ html
         }
 
         function xoaManhVun(index) {
+            if (!danhSachManhVun[index]) return;
             if (confirm(`Bạn có chắc muốn xóa mẩu truyện "${danhSachManhVun[index].title}"?`)) {
                 danhSachManhVun.splice(index, 1);
                 localStorage.setItem('local_mv_cache', JSON.stringify(danhSachManhVun));
-                if (db) db.ref('manhvun').set(danhSachManhVun);
+                
+                // Xóa dứt điểm trên Firebase
+                if (db) {
+                    if (danhSachManhVun.length === 0) {
+                        db.ref('manhvun').remove();
+                    } else {
+                        db.ref('manhvun').set(danhSachManhVun);
+                    }
+                }
+                
                 renderManhVunGrid();
                 renderAdmManhVunList();
             }
